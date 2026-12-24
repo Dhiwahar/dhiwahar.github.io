@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>BACnet Network Engineering | Dhiwahar N</title>
+<title>BMS & BACnet/IP Communication | Dhiwahar N</title>
 
 <style>
 * {
@@ -22,11 +23,13 @@ body {
 header {
   background: #10263e;
   padding: 22px 8%;
+  border-bottom: 1px solid #284e68;
 }
 
 header a {
   color: #35d4e8;
   text-decoration: none;
+  font-weight: bold;
 }
 
 .hero {
@@ -39,10 +42,16 @@ header a {
   font-size: clamp(30px, 5vw, 48px);
 }
 
+.hero p {
+  color: #b6c8db;
+  max-width: 900px;
+  font-size: 18px;
+}
+
 main {
   max-width: 1200px;
   margin: auto;
-  padding: 40px 8%;
+  padding: 40px 6%;
 }
 
 .content {
@@ -63,20 +72,46 @@ main {
 
 h2 {
   color: #35d4e8;
+  font-size: 24px;
+  margin-bottom: 18px;
 }
 
-p, li {
+ul {
+  padding-left: 24px;
+}
+
+li {
   color: #b6c8db;
+  margin-bottom: 12px;
+}
+
+strong {
+  color: #f4f8ff;
 }
 
 footer {
   text-align: center;
   padding: 30px;
   background: #06111f;
+  color: #b6c8db;
 }
 
 footer a {
   color: #35d4e8;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 25px 4%;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
 }
 </style>
 </head>
@@ -90,75 +125,346 @@ footer a {
 </header>
 
 <div class="hero">
-  <h1>BACnet Network Design & Engineering</h1>
+  <h1>BMS & BACnet/IP Communication</h1>
+
   <p>
-    Building Automation Communication Protocols,
-    Network Architecture and System Integration
+    Technical knowledge covering BACnet/IP communication,
+    IP networking, device discovery, object mapping,
+    BACnet services and BMS data acquisition.
   </p>
 </div>
 
 <main>
 <div class="content">
 
-  <section class="topic">
-    <h2>01 | BACnet/IP Network Design</h2>
+<!-- SECTION 01 -->
 
-    <p>
-      This section documents my practical knowledge
-      and engineering approach to BACnet/IP network design.
-    </p>
+<section class="topic">
 
-    <ul>
-      <li>BACnet/IP network architecture</li>
-      <li>Controller and supervisory system connectivity</li>
-      <li>IP addressing and network planning</li>
-      <li>Network integration requirements</li>
-    </ul>
+<h2>01 | BACnet/IP Communication Fundamentals</h2>
 
-    <p>
-      Additional engineering experience and design
-      considerations will be added progressively.
-    </p>
-  </section>
+<ul>
+  <li><strong>BACnet:</strong>
+  A communication protocol used by building automation
+  systems to exchange information between devices.</li>
 
-  <section class="topic">
-    <h2>02 | BACnet MS/TP Network Design</h2>
-    <p>
-      Engineering knowledge and practical design
-      considerations will be added later.
-    </p>
-  </section>
+  <li><strong>BACnet/IP:</strong>
+  Allows BACnet devices to communicate over an IP network.</li>
 
-  <section class="topic">
-    <h2>03 | BACnet System Integration</h2>
-    <p>
-      This section will cover BACnet device integration,
-      interoperability and system communication.
-    </p>
-  </section>
+  <li><strong>UDP:</strong>
+  Transports BACnet messages across the IP network.</li>
 
-  <section class="topic">
-    <h2>04 | Engineering Design Considerations</h2>
-    <p>
-      Network performance, scalability, reliability
-      and design requirements will be documented here.
-    </p>
-  </section>
+  <li><strong>UDP Port 47808:</strong>
+  The default port commonly used for BACnet/IP communication.</li>
+</ul>
 
-  <section class="topic">
-    <h2>05 | Practical Experience & Lessons Learned</h2>
-    <p>
-      Practical engineering examples will be added
-      progressively without confidential project details.
-    </p>
-  </section>
+</section>
+
+<!-- SECTION 02 -->
+
+<section class="topic">
+
+<h2>02 | IP Networking Fundamentals</h2>
+
+<ul>
+  <li><strong>IP Address:</strong>
+  Identifies a device on the network and helps deliver
+  data to the correct destination.</li>
+
+  <li><strong>Subnet Mask:</strong>
+  Defines which part of an IP address represents
+  the network and which part represents the device.</li>
+
+  <li><strong>Default Gateway:</strong>
+  Allows devices to communicate with devices
+  on other networks.</li>
+
+  <li><strong>Router:</strong>
+  Forwards data between different IP networks.</li>
+</ul>
+
+</section>
+
+<!-- SECTION 03 -->
+
+<section class="topic">
+
+<h2>03 | BACnet/IP Packet Structure</h2>
+
+<ul>
+  <li><strong>Ethernet Frame:</strong>
+  Carries network data across the local network.</li>
+
+  <li><strong>IP Header:</strong>
+  Contains the source and destination IP addresses.</li>
+
+  <li><strong>UDP Header:</strong>
+  Contains the source and destination port numbers.</li>
+
+  <li><strong>BACnet Data:</strong>
+  Contains the actual BACnet message and information.</li>
+
+  <li><strong>Data Encapsulation:</strong>
+  BACnet data is carried inside UDP, which is carried
+  inside an IP packet and Ethernet frame.</li>
+</ul>
+
+</section>
+
+<!-- SECTION 04 -->
+
+<section class="topic">
+
+<h2>04 | BACnet Device Identification</h2>
+
+<ul>
+  <li><strong>Device Instance:</strong>
+  A unique number used to identify a BACnet device.</li>
+
+  <li><strong>IP Address vs. Device Instance:</strong>
+  IP address identifies the network destination,
+  while Device Instance identifies the BACnet device.</li>
+
+  <li><strong>Object Instance:</strong>
+  Identifies an individual object inside a BACnet device.</li>
+
+  <li><strong>Object Types:</strong>
+  Examples include Analog Input (AI),
+  Analog Output (AO), Binary Input (BI),
+  and Binary Output (BO).</li>
+</ul>
+
+</section>
+
+<!-- SECTION 05 -->
+
+<section class="topic">
+
+<h2>05 | BACnet Device Discovery</h2>
+
+<ul>
+  <li><strong>WHO-IS:</strong>
+  A BACnet request used to search for devices
+  on the network.</li>
+
+  <li><strong>I-AM:</strong>
+  A response sent by a BACnet device to identify itself.</li>
+
+  <li><strong>Device Discovery:</strong>
+  Helps the BMS identify BACnet devices
+  and their Device Instances.</li>
+
+  <li><strong>Network Mapping:</strong>
+  The BMS associates discovered devices
+  with their network addresses.</li>
+</ul>
+
+</section>
+
+<!-- SECTION 06 -->
+
+<section class="topic">
+
+<h2>06 | BACnet Object Discovery</h2>
+
+<ul>
+  <li><strong>Object List:</strong>
+  Provides information about the objects
+  available inside a BACnet device.</li>
+
+  <li><strong>Object Discovery:</strong>
+  Helps the BMS identify points available
+  in a field controller.</li>
+
+  <li><strong>Object Properties:</strong>
+  Provide details such as Object_Name,
+  Present_Value, Units, and Description.</li>
+
+  <li><strong>Point Identification:</strong>
+  Helps identify the information that can be
+  monitored or controlled by the BMS.</li>
+</ul>
+
+</section>
+
+<!-- SECTION 07 -->
+
+<section class="topic">
+
+<h2>07 | BMS BACnet Driver and Client-Server Architecture</h2>
+
+<ul>
+  <li><strong>BACnet Driver:</strong>
+  Enables the BMS software to communicate
+  with BACnet field devices.</li>
+
+  <li><strong>BACnet Client:</strong>
+  Sends requests such as ReadProperty
+  to retrieve information from devices.</li>
+
+  <li><strong>BACnet Server:</strong>
+  Receives requests, processes them,
+  and sends responses.</li>
+
+  <li><strong>Communication Roles:</strong>
+  A BMS can act as a BACnet client,
+  while field controllers respond as BACnet servers.
+  A device can perform both roles depending
+  on the communication.</li>
+</ul>
+
+</section>
+
+<!-- SECTION 08 -->
+
+<section class="topic">
+
+<h2>08 | BMS Database and Point Mapping</h2>
+
+<ul>
+  <li><strong>BMS Database:</strong>
+  Stores discovered device details,
+  object references, and point configuration.</li>
+
+  <li><strong>Point Mapping:</strong>
+  Connects BACnet objects from field controllers
+  to the corresponding points in the BMS.</li>
+
+  <li><strong>Graphics Mapping:</strong>
+  Links configured points to graphical displays
+  for monitoring.</li>
+
+  <li><strong>Live Values:</strong>
+  The BMS displays field information received
+  through BACnet communication.</li>
+</ul>
+
+</section>
+
+<!-- SECTION 09 -->
+
+<section class="topic">
+
+<h2>09 | BACnet Read and Write Services</h2>
+
+<ul>
+  <li><strong>ReadProperty:</strong>
+  Retrieves a particular property
+  from a BACnet object.</li>
+
+  <li><strong>WriteProperty:</strong>
+  Changes a writable property
+  of a BACnet object.</li>
+
+  <li><strong>Present_Value:</strong>
+  Represents the current value of an object,
+  such as temperature or equipment status.</li>
+
+  <li><strong>Request and Response:</strong>
+  The BMS sends a request,
+  and the field controller processes it
+  and returns a response.</li>
+</ul>
+
+</section>
+
+<!-- SECTION 10 -->
+
+<section class="topic">
+
+<h2>10 | Polling and Data Acquisition</h2>
+
+<ul>
+  <li><strong>Polling:</strong>
+  The BMS periodically requests information
+  from field controllers.</li>
+
+  <li><strong>ReadProperty Requests:</strong>
+  Used to retrieve current point values.</li>
+
+  <li><strong>Data Updates:</strong>
+  The BMS updates its displayed values
+  when new information is received.</li>
+
+  <li><strong>Communication Monitoring:</strong>
+  Helps identify whether field devices
+  are responding to BMS requests.</li>
+</ul>
+
+</section>
+
+<!-- SECTION 11 -->
+
+<section class="topic">
+
+<h2>11 | Change of Value (COV)</h2>
+
+<ul>
+  <li><strong>COV:</strong>
+  A BACnet service that reports changes
+  in an object's value.</li>
+
+  <li><strong>COV Subscription:</strong>
+  Allows the BMS to subscribe to value-change
+  notifications from a field device.</li>
+
+  <li><strong>Event Notification:</strong>
+  The field device sends an update when
+  the subscribed value changes,
+  subject to configured conditions.</li>
+
+  <li><strong>Polling vs. COV:</strong>
+  Polling requests values at intervals,
+  while COV provides notifications
+  when values change.</li>
+</ul>
+
+</section>
+
+<!-- SECTION 12 -->
+
+<section class="topic">
+
+<h2>12 | BACnet Communication Workflow</h2>
+
+<ul>
+  <li><strong>Device Discovery:</strong>
+  The BMS identifies BACnet devices
+  using WHO-IS and I-AM.</li>
+
+  <li><strong>Object Discovery:</strong>
+  The BMS retrieves the objects
+  available inside each device.</li>
+
+  <li><strong>Database Configuration:</strong>
+  Device and object information is stored
+  in the BMS.</li>
+
+  <li><strong>Point Mapping:</strong>
+  Discovered objects are linked
+  to BMS graphics.</li>
+
+  <li><strong>Data Acquisition:</strong>
+  The BMS retrieves values through polling
+  or receives COV notifications.</li>
+
+  <li><strong>Monitoring and Control:</strong>
+  Operators monitor equipment status
+  and perform permitted control actions
+  through the BMS.</li>
+</ul>
+
+</section>
 
 </div>
 </main>
 
 <footer>
   <p>Dhiwahar N | Building Automation Engineering</p>
-  <a href="bms-expertise.html">Return to BMS Expertise</a>
+
+  <a href="bms-expertise.html">
+    Return to BMS Expertise
+  </a>
 </footer>
 
 </body>
