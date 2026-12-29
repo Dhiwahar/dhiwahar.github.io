@@ -447,3 +447,135 @@ BMS integration, BBMD configuration, monitoring and troubleshooting.
 
 </body>
 </html>
+<!-- BACnet MS/TP Communication -->
+
+<section class="topic">
+  <h2 style="font-size:30px;">
+    BMS & BACnet MS/TP Communication
+  </h2>
+  <p>
+    BACnet MS/TP communication principles, RS-485 network
+    design, device addressing, token passing, integration
+    and troubleshooting.
+  </p>
+</section>
+
+<section class="topic">
+<h2>23 | BACnet MS/TP Communication Fundamentals</h2>
+<ul>
+<li>BACnet MS/TP uses the RS-485 serial communication standard to exchange BACnet data between field controllers and other devices.</li>
+<li>Unlike BACnet/IP, MS/TP does not use Ethernet, IP addresses or UDP ports for field-bus communication.</li>
+<li>MS/TP communication takes place over a shared serial network connecting multiple controllers.</li>
+</ul>
+</section>
+
+<section class="topic">
+<h2>24 | RS-485 Physical Network and Wiring</h2>
+<ul>
+<li>RS-485 supports communication between multiple devices over a common communication bus.</li>
+<li>Twisted-pair cabling is commonly used for MS/TP communication.</li>
+<li>Daisy-chain wiring is generally preferred to maintain reliable communication.</li>
+<li>Correct cable polarity and proper wiring practices are important for stable network operation.</li>
+</ul>
+</section>
+
+<section class="topic">
+<h2>25 | MS/TP MAC Addressing and Device Identification</h2>
+<ul>
+<li>Each MS/TP device requires a unique MAC address within its MS/TP network segment.</li>
+<li>The MS/TP MAC address identifies the device on the serial communication network.</li>
+<li>The BACnet Device Instance provides a separate logical identity for the BACnet device.</li>
+<li>Both addresses must be configured and documented correctly to avoid communication and identification issues.</li>
+</ul>
+</section>
+
+<section class="topic">
+<h2>26 | MS/TP Baud Rate and Communication Settings</h2>
+<ul>
+<li>Baud rate defines the speed at which data is transmitted over the RS-485 network.</li>
+<li>Common MS/TP baud rates include 9,600, 19,200, 38,400 and 76,800 bps, depending on device support.</li>
+<li>All devices on the same MS/TP segment must use compatible communication settings.</li>
+<li>Incorrect baud-rate configuration can prevent controllers from communicating.</li>
+</ul>
+</section>
+
+<section class="topic">
+<h2>27 | MS/TP Master and Slave Device Architecture</h2>
+<ul>
+<li>MS/TP master devices participate in token passing and can initiate communication when they hold the token.</li>
+<li>Slave devices respond when addressed but do not participate in token passing.</li>
+<li>Master/slave roles relate to MS/TP network communication and are different from BACnet client/server roles.</li>
+<li>Device capabilities and configuration determine how each controller operates on the MS/TP network.</li>
+</ul>
+</section>
+
+<section class="topic">
+<h2>28 | Token Passing and Communication Process</h2>
+<ul>
+<li>MS/TP uses a token-passing mechanism to control communication between master devices.</li>
+<li>A master device transmits data when it receives the token.</li>
+<li>After completing its permitted transmissions, it passes the token to the next master device.</li>
+<li>Token passing helps coordinate communication and reduces the possibility of multiple master devices transmitting simultaneously.</li>
+</ul>
+</section>
+
+<section class="topic">
+<h2>29 | MS/TP Frame Structure and Data Transmission</h2>
+<ul>
+<li>MS/TP uses a serial frame format to carry BACnet messages across the RS-485 network.</li>
+<li>The frame contains information such as frame type, source address, destination address, length and data.</li>
+<li>The BACnet message is carried within the MS/TP frame for delivery to the intended device.</li>
+<li>This serial frame structure is different from the Ethernet, IP and UDP encapsulation used by BACnet/IP.</li>
+</ul>
+</section>
+
+<section class="topic">
+<h2>30 | MS/TP Network Configuration – Max Master and Max Info Frames</h2>
+<ul>
+<li>Max Master defines the highest master MAC address considered during token-passing network operation.</li>
+<li>Correct Max Master configuration helps avoid unnecessary token-management activity.</li>
+<li>Max Info Frames controls the number of information frames a master device can transmit while holding the token.</li>
+<li>These settings should be configured according to the network design and device requirements.</li>
+</ul>
+</section>
+
+<section class="topic">
+<h2>31 | RS-485 Termination, Biasing and Polarity</h2>
+<ul>
+<li>Termination resistors help reduce signal reflections at the physical ends of the RS-485 bus.</li>
+<li>Biasing helps maintain a defined communication state when devices are not transmitting.</li>
+<li>Correct polarity is essential for reliable data transmission.</li>
+<li>Termination and biasing arrangements should follow the equipment manufacturer's instructions and network design.</li>
+</ul>
+</section>
+
+<section class="topic">
+<h2>32 | BACnet MS/TP Router and BACnet/IP Integration</h2>
+<ul>
+<li>A BACnet router connects an MS/TP network to a BACnet/IP network.</li>
+<li>The router allows the BMS server on the IP network to communicate with field controllers connected through the MS/TP segment.</li>
+<li>BACnet network numbers identify the different BACnet networks connected through the router.</li>
+<li>BBMD functionality, when required, applies to BACnet/IP broadcast communication on the IP side, not directly to the MS/TP serial bus.</li>
+</ul>
+</section>
+
+<section class="topic">
+<h2>33 | MS/TP Network Performance and Reliability</h2>
+<ul>
+<li>Communication performance depends on baud rate, device count, token-passing activity and the volume of BACnet messages.</li>
+<li>Excessive polling and frequent data requests can increase bus traffic and response times.</li>
+<li>Appropriate polling intervals and communication settings help maintain network performance.</li>
+<li>Network capacity should be planned according to device specifications and project requirements.</li>
+</ul>
+</section>
+
+<section class="topic">
+<h2>34 | BACnet MS/TP Integration and Troubleshooting Considerations</h2>
+<ul>
+<li>Verify RS-485 wiring, polarity, termination and biasing when communication issues occur.</li>
+<li>Check baud-rate settings and confirm that MS/TP MAC addresses are unique within the segment.</li>
+<li>Verify Max Master settings and token-passing operation.</li>
+<li>Check BACnet Device Instances and network-number configuration for correct device identification and routing.</li>
+<li>Review polling frequency and network traffic when controllers respond slowly or intermittently.</li>
+</ul>
+</section>
