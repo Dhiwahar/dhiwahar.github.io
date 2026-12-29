@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BMS & BACnet/IP Communication | Dhiwahar N</title>
+<title>BMS & BACnet Communication | Dhiwahar N</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -22,7 +24,7 @@ header {
   border-bottom: 1px solid #284e68;
 }
 
-header a, footer a {
+header a {
   color: #35d4e8;
   text-decoration: none;
   font-weight: bold;
@@ -62,7 +64,9 @@ main {
   border-bottom: 1px solid #284e68;
 }
 
-.topic:last-child { border-bottom: none; }
+.topic:last-child {
+  border-bottom: none;
+}
 
 h2 {
   color: #35d4e8;
@@ -70,14 +74,26 @@ h2 {
   margin-bottom: 18px;
 }
 
-ul { padding-left: 24px; }
+h3 {
+  color: #ffffff;
+  font-size: 28px;
+  margin-top: 35px;
+  border-left: 4px solid #35d4e8;
+  padding-left: 15px;
+}
+
+ul {
+  padding-left: 24px;
+}
 
 li {
   color: #b6c8db;
   margin-bottom: 12px;
 }
 
-strong { color: #f4f8ff; }
+strong {
+  color: #f4f8ff;
+}
 
 footer {
   text-align: center;
@@ -86,10 +102,22 @@ footer {
   color: #b6c8db;
 }
 
+footer a {
+  color: #35d4e8;
+}
+
 @media (max-width: 600px) {
-  main { padding: 25px 4%; }
-  .content { padding: 20px; }
-  h2 { font-size: 21px; }
+  main {
+    padding: 25px 4%;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
 }
 </style>
 </head>
@@ -97,22 +125,23 @@ footer {
 <body>
 
 <header>
-<a href="bms-expertise.html">
-&larr; Back to BMS Domain Expertise
-</a>
+  <a href="bms-expertise.html">
+    &larr; Back to BMS Domain Expertise
+  </a>
 </header>
 
 <div class="hero">
-<h1>BMS & BACnet/IP Communication</h1>
-<p>
-Technical knowledge covering BACnet/IP communication,
-IP networking, VLAN architecture, routing, device discovery,
-BMS integration, BBMD configuration, monitoring and troubleshooting.
-</p>
+  <h1>BMS & BACnet Communication</h1>
+  <p>
+    BACnet/IP and BACnet MS/TP Network Design,
+    Communication, Integration and Troubleshooting.
+  </p>
 </div>
 
 <main>
 <div class="content">
+
+<h3>BMS & BACnet/IP Communication</h3>
 
 <section class="topic">
 <h2>01 | BACnet/IP Communication Fundamentals</h2>
@@ -437,28 +466,7 @@ BMS integration, BBMD configuration, monitoring and troubleshooting.
 </ul>
 </section>
 
-</div>
-</main>
-
-<footer>
-<p>Dhiwahar N | Building Automation Engineering</p>
-<a href="bms-expertise.html">Return to BMS Expertise</a>
-</footer>
-
-</body>
-</html>
-<!-- BACnet MS/TP Communication -->
-
-<section class="topic">
-  <h2 style="font-size:30px;">
-    BMS & BACnet MS/TP Communication
-  </h2>
-  <p>
-    BACnet MS/TP communication principles, RS-485 network
-    design, device addressing, token passing, integration
-    and troubleshooting.
-  </p>
-</section>
+<h3>BMS & BACnet MS/TP Communication</h3>
 
 <section class="topic">
 <h2>23 | BACnet MS/TP Communication Fundamentals</h2>
@@ -579,3 +587,14 @@ BMS integration, BBMD configuration, monitoring and troubleshooting.
 <li>Review polling frequency and network traffic when controllers respond slowly or intermittently.</li>
 </ul>
 </section>
+
+</div>
+</main>
+
+<footer>
+<p>Dhiwahar N | Building Automation Engineering</p>
+<a href="bms-expertise.html">Return to BMS Expertise</a>
+</footer>
+
+</body>
+</html>
