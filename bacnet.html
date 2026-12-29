@@ -6,9 +6,7 @@
 <title>BMS & BACnet Communication | Dhiwahar N</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -24,7 +22,7 @@ header {
   border-bottom: 1px solid #284e68;
 }
 
-header a {
+header a, footer a {
   color: #35d4e8;
   text-decoration: none;
   font-weight: bold;
@@ -59,6 +57,14 @@ main {
   padding: 30px;
 }
 
+.part-heading {
+  color: #ffffff;
+  font-size: 30px;
+  border-left: 4px solid #35d4e8;
+  padding-left: 15px;
+  margin: 35px 0;
+}
+
 .topic {
   padding: 25px 0;
   border-bottom: 1px solid #284e68;
@@ -71,29 +77,16 @@ main {
 h2 {
   color: #35d4e8;
   font-size: 24px;
-  margin-bottom: 18px;
 }
 
-h3 {
-  color: #ffffff;
-  font-size: 28px;
-  margin-top: 35px;
-  border-left: 4px solid #35d4e8;
-  padding-left: 15px;
-}
-
-ul {
-  padding-left: 24px;
-}
+ul { padding-left: 24px; }
 
 li {
   color: #b6c8db;
   margin-bottom: 12px;
 }
 
-strong {
-  color: #f4f8ff;
-}
+strong { color: #f4f8ff; }
 
 footer {
   text-align: center;
@@ -102,22 +95,10 @@ footer {
   color: #b6c8db;
 }
 
-footer a {
-  color: #35d4e8;
-}
-
 @media (max-width: 600px) {
-  main {
-    padding: 25px 4%;
-  }
-
-  .content {
-    padding: 20px;
-  }
-
-  h2 {
-    font-size: 21px;
-  }
+  main { padding: 25px 4%; }
+  .content { padding: 20px; }
+  h2 { font-size: 21px; }
 }
 </style>
 </head>
@@ -125,23 +106,23 @@ footer a {
 <body>
 
 <header>
-  <a href="bms-expertise.html">
-    &larr; Back to BMS Domain Expertise
-  </a>
+<a href="bms-expertise.html">
+  &larr; Back to BMS Domain Expertise
+</a>
 </header>
 
 <div class="hero">
-  <h1>BMS & BACnet Communication</h1>
-  <p>
-    BACnet/IP and BACnet MS/TP Network Design,
-    Communication, Integration and Troubleshooting.
-  </p>
+<h1>BMS & BACnet Communication</h1>
+<p>
+BACnet/IP and BACnet MS/TP Network Design,
+Communication, Integration and Troubleshooting.
+</p>
 </div>
 
 <main>
 <div class="content">
 
-<h3>BMS & BACnet/IP Communication</h3>
+<h2 class="part-heading">BMS & BACnet/IP Communication</h2>
 
 <section class="topic">
 <h2>01 | BACnet/IP Communication Fundamentals</h2>
@@ -173,7 +154,7 @@ footer a {
 <section class="topic">
 <h2>03 | VLAN and Network Segmentation</h2>
 <ul>
-<li><strong>VLAN (Virtual LAN):</strong> Logically separates network devices into different Layer 2 broadcast domains, even when they are connected to the same physical switching infrastructure.</li>
+<li><strong>VLAN:</strong> Logically separates network devices into different Layer 2 broadcast domains, even when connected to the same physical switching infrastructure.</li>
 <li><strong>BMS Network Segmentation:</strong> Devices can be grouped into separate VLANs based on equipment type, building systems or network requirements.</li>
 <li><strong>Example VLAN Arrangement:</strong>
 <ul>
@@ -201,28 +182,28 @@ footer a {
 <ul>
 <li>AHU VLAN 10 – 192.168.10.0/24</li>
 <li>CRAH VLAN 20 – 192.168.20.0/24</li>
-<li>A configured Layer 3 switch can route IP traffic between these two networks.</li>
+<li>A configured Layer 3 switch can route IP traffic between these networks.</li>
 </ul>
 </li>
-<li><strong>Network Design:</strong> The requirement for communication between BMS servers and field controllers determines the routing and access-control configuration.</li>
+<li><strong>Network Design:</strong> Communication requirements between BMS servers and field controllers determine routing and access-control configuration.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>05 | Default Gateway and Inter-Network Communication</h2>
 <ul>
-<li><strong>Gateway Function:</strong> A device sends traffic to its default gateway when the destination IP address belongs to another network and no more specific route is available.</li>
+<li><strong>Gateway Function:</strong> A device sends traffic to its default gateway when the destination belongs to another network and no more specific route is available.</li>
 <li><strong>Example Network Configuration:</strong>
 <ul>
-<li>AHU Controller – IP: 192.168.10.10 | Gateway: 192.168.10.1</li>
-<li>CRAH Controller – IP: 192.168.20.10 | Gateway: 192.168.20.1</li>
-<li>BMS Server – IP: 192.168.30.10 | Gateway: 192.168.30.1</li>
+<li>AHU Controller: 192.168.10.10 | Gateway: 192.168.10.1</li>
+<li>CRAH Controller: 192.168.20.10 | Gateway: 192.168.20.1</li>
+<li>BMS Server: 192.168.30.10 | Gateway: 192.168.30.1</li>
 </ul>
 </li>
-<li><strong>Communication Between Subnets:</strong> When an AHU controller communicates with a CRAH controller, it identifies that the destination is outside its local subnet and forwards the packet to its gateway.</li>
+<li><strong>Communication Between Subnets:</strong> When an AHU controller communicates with a CRAH controller, it forwards the packet to its gateway because the destination is outside its local subnet.</li>
 <li><strong>Layer 3 Routing:</strong> The Layer 3 switch routes the packet towards the destination VLAN using its routing table.</li>
-<li><strong>Physical Router:</strong> A separate physical router is not always required because a Layer 3 switch can perform the routing function when configured.</li>
-<li><strong>BMS Connectivity:</strong> Correct gateway and routing configuration is essential when BMS servers and field controllers are located in different IP subnets.</li>
+<li><strong>Physical Router:</strong> A separate physical router is not always required because a Layer 3 switch can perform routing when configured.</li>
+<li><strong>BMS Connectivity:</strong> Correct gateway and routing configuration is essential when BMS servers and field controllers are in different IP subnets.</li>
 </ul>
 </section>
 
@@ -232,62 +213,62 @@ footer a {
 <li><strong>MAC Address:</strong> Identifies a network interface at Layer 2 and is used for local Ethernet frame delivery.</li>
 <li><strong>IP Address:</strong> Identifies the network location of a device and supports communication across different IP networks.</li>
 <li><strong>MAC vs IP:</strong> Ethernet switches use MAC addresses for frame forwarding, while routers use IP addresses to determine packet destinations.</li>
-<li><strong>ARP (Address Resolution Protocol):</strong> Resolves an IPv4 address to the corresponding MAC address on the local network.</li>
-<li><strong>Local Communication:</strong> When the BMS server communicates with a controller on the same subnet, ARP helps identify the controller's MAC address before Ethernet frame delivery.</li>
-<li><strong>Remote Communication:</strong> When the destination is in another subnet, the BMS server resolves the MAC address of its default gateway rather than the remote controller's MAC address.</li>
-<li><strong>Network Troubleshooting:</strong> IP addressing, ARP resolution and MAC address learning are useful considerations when investigating network connectivity issues.</li>
+<li><strong>ARP:</strong> Resolves an IPv4 address to the corresponding MAC address on the local network.</li>
+<li><strong>Local Communication:</strong> ARP helps identify the controller's MAC address before Ethernet frame delivery.</li>
+<li><strong>Remote Communication:</strong> The BMS server resolves its default gateway's MAC address rather than the remote controller's MAC address.</li>
+<li><strong>Network Troubleshooting:</strong> IP addressing, ARP resolution and MAC address learning are useful when investigating connectivity issues.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>07 | Unicast and Broadcast Communication</h2>
 <ul>
-<li><strong>Unicast:</strong> Communication from one sender to one specific receiver. Normal BMS monitoring and control communication predominantly uses unicast.</li>
+<li><strong>Unicast:</strong> Communication from one sender to one specific receiver. Normal BMS monitoring and control predominantly uses unicast.</li>
 <li><strong>Broadcast:</strong> Communication from one sender to all devices within the applicable broadcast domain.</li>
-<li><strong>Unicast Example:</strong> A BMS ReadProperty request to retrieve the temperature value from a particular AHU controller.</li>
-<li><strong>Broadcast Example:</strong> A BACnet WHO-IS request used to discover BACnet devices within the broadcast domain.</li>
-<li><strong>Ethernet Broadcast Address:</strong> FF:FF:FF:FF:FF:FF is the destination MAC address used for Ethernet broadcast frames.</li>
-<li><strong>Broadcast Limitation:</strong> Standard Layer 2 broadcasts do not automatically pass through routers between different IP subnets.</li>
-<li><strong>BACnet Discovery:</strong> When BACnet devices are distributed across multiple IP subnets, additional broadcast distribution mechanisms may be required for discovery.</li>
+<li><strong>Unicast Example:</strong> A BMS ReadProperty request to retrieve temperature from an AHU controller.</li>
+<li><strong>Broadcast Example:</strong> A BACnet WHO-IS request used to discover BACnet devices.</li>
+<li><strong>Ethernet Broadcast Address:</strong> FF:FF:FF:FF:FF:FF.</li>
+<li><strong>Broadcast Limitation:</strong> Standard Layer 2 broadcasts do not automatically pass through routers.</li>
+<li><strong>BACnet Discovery:</strong> Additional broadcast distribution mechanisms may be required across IP subnets.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>08 | BACnet/IP Packet Structure and Data Encapsulation</h2>
 <ul>
-<li><strong>Ethernet Frame:</strong> Provides local network delivery of data between connected network devices using MAC addresses.</li>
-<li><strong>IP Header:</strong> Contains source and destination IP addresses used to route packets across the network.</li>
-<li><strong>UDP Header:</strong> Contains source and destination port numbers to deliver data to the appropriate application.</li>
-<li><strong>BACnet Data:</strong> Contains BACnet messages such as WHO-IS, I-AM, ReadProperty and WriteProperty.</li>
-<li><strong>Data Encapsulation:</strong> BACnet/IP communication is carried through UDP, which is carried inside IP packets and Ethernet frames.</li>
-<li><strong>Communication Sequence:</strong> At a simplified level, BACnet data is encapsulated with UDP, IP and Ethernet information before being transmitted over the physical network.</li>
-<li><strong>BACnet/IP Detail:</strong> BACnet/IP also uses the BACnet Virtual Link Layer (BVLL) to support BACnet communication over IP networks.</li>
+<li><strong>Ethernet Frame:</strong> Provides local network delivery using MAC addresses.</li>
+<li><strong>IP Header:</strong> Contains source and destination IP addresses.</li>
+<li><strong>UDP Header:</strong> Contains source and destination port numbers.</li>
+<li><strong>BACnet Data:</strong> Contains messages such as WHO-IS, I-AM, ReadProperty and WriteProperty.</li>
+<li><strong>Data Encapsulation:</strong> BACnet/IP communication is carried through UDP inside IP packets and Ethernet frames.</li>
+<li><strong>Communication Sequence:</strong> BACnet data is encapsulated with UDP, IP and Ethernet information before transmission.</li>
+<li><strong>BACnet/IP Detail:</strong> BACnet/IP also uses the BACnet Virtual Link Layer (BVLL).</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>09 | BACnet/IP and the OSI Seven-Layer Model</h2>
 <ul>
-<li><strong>Layer 7 – Application:</strong> BACnet provides the application-level services used for BMS monitoring, control and device discovery.</li>
+<li><strong>Layer 7 – Application:</strong> BACnet services for monitoring, control and discovery.</li>
 <li><strong>Layer 6 – Presentation:</strong> No separate presentation protocol is normally identified in a basic BACnet/IP implementation.</li>
 <li><strong>Layer 5 – Session:</strong> No separate session protocol is normally identified in a basic BACnet/IP implementation.</li>
-<li><strong>Layer 4 – Transport:</strong> UDP carries BACnet/IP communication using the configured UDP port, commonly 47808.</li>
-<li><strong>Layer 3 – Network:</strong> IP addressing and routing support communication between different IP networks.</li>
-<li><strong>Layer 2 – Data Link:</strong> Ethernet, MAC addressing and VLANs support local network frame delivery.</li>
-<li><strong>Layer 1 – Physical:</strong> Copper cables, fibre-optic cables and associated physical network infrastructure carry the transmitted signals.</li>
-<li><strong>Practical Application:</strong> The OSI model helps identify where a communication problem may occur, from physical connectivity and switching to IP routing and BACnet services.</li>
-<li><strong>Layer Understanding:</strong> The seven OSI layers are a functional reference model; they do not necessarily represent seven separate protocols in a BACnet/IP installation.</li>
+<li><strong>Layer 4 – Transport:</strong> UDP, commonly port 47808.</li>
+<li><strong>Layer 3 – Network:</strong> IP addressing and routing.</li>
+<li><strong>Layer 2 – Data Link:</strong> Ethernet, MAC addressing and VLANs.</li>
+<li><strong>Layer 1 – Physical:</strong> Copper cables, fibre-optic cables and physical network infrastructure.</li>
+<li><strong>Practical Application:</strong> The OSI model helps identify communication problems across different network layers.</li>
+<li><strong>Layer Understanding:</strong> The OSI layers are a functional reference model, not necessarily seven separate protocols.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>10 | BACnet Device Identification</h2>
 <ul>
-<li><strong>Device Instance:</strong> A unique numerical identifier assigned to each BACnet device within the BACnet internetwork.</li>
-<li><strong>IP Address vs Device Instance:</strong> The IP address identifies the network destination, whereas the Device Instance identifies the BACnet device at the application level.</li>
-<li><strong>Ethernet MAC Address:</strong> Identifies the controller's Ethernet network interface and is different from its BACnet Device Instance.</li>
-<li><strong>Object Instance:</strong> Identifies an individual object within a BACnet device, such as an Analog Input or Binary Output.</li>
-<li><strong>Object Types:</strong> Common BACnet objects include Analog Input (AI), Analog Output (AO), Binary Input (BI), Binary Output (BO), Analog Value (AV) and Binary Value (BV).</li>
+<li><strong>Device Instance:</strong> Unique numerical identifier assigned to each BACnet device within the BACnet internetwork.</li>
+<li><strong>IP Address vs Device Instance:</strong> IP identifies the network destination; Device Instance identifies the BACnet device.</li>
+<li><strong>Ethernet MAC Address:</strong> Identifies the controller's Ethernet network interface.</li>
+<li><strong>Object Instance:</strong> Identifies an individual object within a BACnet device.</li>
+<li><strong>Object Types:</strong> AI, AO, BI, BO, AV and BV.</li>
 <li><strong>Device Identification Example:</strong>
 <ul>
 <li>Device Instance: 10001</li>
@@ -296,294 +277,294 @@ footer a {
 <li>UDP Port: 47808</li>
 </ul>
 </li>
-<li><strong>Device Identification:</strong> The BMS uses BACnet device information together with network addressing to identify and communicate with the correct field controller.</li>
+<li><strong>Device Identification:</strong> BACnet identity and network addressing are used together to communicate with the correct controller.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>11 | BACnet Device Discovery</h2>
 <ul>
-<li><strong>WHO-IS:</strong> A discovery request initiated by the BMS to identify BACnet devices available within the accessible BACnet network.</li>
-<li><strong>I-AM:</strong> A response generated by a BACnet device containing its Device Instance and identification information.</li>
-<li><strong>Device Discovery:</strong> Identifies available BACnet field controllers and establishes their BACnet identity and network addressing within the BMS.</li>
-<li><strong>Device Registration:</strong> Discovered device information is added to the BMS configuration or database for further communication.</li>
-<li><strong>Broadcast Discovery:</strong> WHO-IS commonly uses broadcast communication. Devices in other IP subnets may require BBMD or foreign-device registration arrangements to receive the discovery message.</li>
-<li><strong>Device Verification:</strong> Discovered devices can be checked for correct identification and communication before proceeding with point integration.</li>
+<li><strong>WHO-IS:</strong> Discovery request initiated by the BMS.</li>
+<li><strong>I-AM:</strong> Response containing the BACnet device identity.</li>
+<li><strong>Device Discovery:</strong> Identifies field controllers and their BACnet network addressing.</li>
+<li><strong>Device Registration:</strong> Discovered information is added to the BMS configuration.</li>
+<li><strong>Broadcast Discovery:</strong> Cross-subnet discovery may require BBMD or foreign-device registration.</li>
+<li><strong>Device Verification:</strong> Verify identification and communication before point integration.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>12 | BACnet Object Discovery</h2>
 <ul>
-<li><strong>Object_List:</strong> The Object_List property provides the list of BACnet objects supported by a field controller.</li>
-<li><strong>Object Discovery:</strong> Retrieves available objects from a discovered device for integration into the BMS.</li>
-<li><strong>Object Properties:</strong> Properties such as Object_Name, Present_Value, Units and Description provide the information required to identify and configure individual points.</li>
-<li><strong>Point Identification:</strong> Identifies the required monitoring and control points associated with equipment such as AHUs, chillers, pumps and other building services.</li>
-<li><strong>Device and Object Discovery:</strong> Device discovery establishes communication with the controller, while object discovery identifies the available points within that controller.</li>
-<li><strong>Automatic Object Retrieval:</strong> Some BMS platforms retrieve object information automatically after successful device discovery, depending on the BACnet driver and device capabilities.</li>
+<li><strong>Object_List:</strong> Lists BACnet objects supported by a controller.</li>
+<li><strong>Object Discovery:</strong> Retrieves available objects for BMS integration.</li>
+<li><strong>Object Properties:</strong> Object_Name, Present_Value, Units and Description.</li>
+<li><strong>Point Identification:</strong> Identifies monitoring and control points for AHUs, chillers, pumps and other equipment.</li>
+<li><strong>Device and Object Discovery:</strong> Device discovery establishes communication; object discovery identifies available points.</li>
+<li><strong>Automatic Object Retrieval:</strong> Some BMS platforms retrieve objects automatically, depending on device and driver capabilities.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>13 | BMS BACnet Driver and Client-Server Architecture</h2>
 <ul>
-<li><strong>BACnet Driver:</strong> Acts as the communication interface between the BMS application and BACnet field devices.</li>
-<li><strong>BACnet Client:</strong> Initiates requests such as ReadProperty and WriteProperty to retrieve or modify object properties.</li>
-<li><strong>BACnet Server:</strong> Receives BACnet service requests, processes them and returns the appropriate response.</li>
-<li><strong>BMS Communication:</strong> The BMS BACnet driver commonly operates as a client when requesting information from field controllers.</li>
-<li><strong>Field Controller Communication:</strong> Field controllers respond to client requests and can also initiate notifications such as COV and alarm events.</li>
-<li><strong>Device Instance Configuration:</strong> When the BMS exposes its own BACnet device interface, its Device Instance must be configured uniquely within the BACnet internetwork.</li>
-<li><strong>Client and Server Roles:</strong> Client and server describe the communication role for a particular service. A device can act as a client for one service and a server for another.</li>
+<li><strong>BACnet Driver:</strong> Communication interface between BMS software and field devices.</li>
+<li><strong>BACnet Client:</strong> Initiates ReadProperty and WriteProperty requests.</li>
+<li><strong>BACnet Server:</strong> Processes requests and returns responses.</li>
+<li><strong>BMS Communication:</strong> BMS commonly acts as a client when requesting information.</li>
+<li><strong>Field Controller Communication:</strong> Controllers respond to requests and may initiate COV or alarm notifications.</li>
+<li><strong>Device Instance Configuration:</strong> A BMS exposing a BACnet device interface requires a unique Device Instance.</li>
+<li><strong>Client and Server Roles:</strong> A device can perform both roles depending on the service.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>14 | BMS Database and Point Mapping</h2>
 <ul>
-<li><strong>BMS Database:</strong> Maintains device information, BACnet object references, point configuration and communication-related details.</li>
-<li><strong>Device Integration:</strong> Discovered field controllers are added to the BMS database with their corresponding BACnet network addresses and Device Instances.</li>
-<li><strong>Point Mapping:</strong> Required BACnet objects are configured as BMS points by referencing their object types, instances and properties.</li>
-<li><strong>Graphics Integration:</strong> Configured points are associated with equipment graphics to provide operators with a graphical view of field conditions.</li>
-<li><strong>Point Monitoring:</strong> Live values, equipment status and operating conditions are displayed through BMS graphics based on received field data.</li>
-<li><strong>Database and Field Devices:</strong> The BMS maintains the information required to access and display field-device points; the database does not replace the actual objects and live values held by the field controllers.</li>
+<li><strong>BMS Database:</strong> Maintains device information, object references, point configuration and communication details.</li>
+<li><strong>Device Integration:</strong> Controllers are added with their network addresses and Device Instances.</li>
+<li><strong>Point Mapping:</strong> BACnet objects are configured as BMS points using object types, instances and properties.</li>
+<li><strong>Graphics Integration:</strong> Points are associated with equipment graphics.</li>
+<li><strong>Point Monitoring:</strong> Live values and operating conditions are displayed through BMS graphics.</li>
+<li><strong>Database and Field Devices:</strong> The database stores integration information but does not replace the objects and live values held by controllers.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>15 | BACnet Read and Write Services</h2>
 <ul>
-<li><strong>ReadProperty:</strong> Retrieves a specific property from a BACnet object, such as the Present_Value of an Analog Input.</li>
-<li><strong>WriteProperty:</strong> Sends a command to modify a writable BACnet object property, subject to device configuration and access permissions.</li>
-<li><strong>Present_Value:</strong> Represents the current value of an object, such as room temperature, supply air temperature or equipment status.</li>
-<li><strong>Request and Response:</strong> The BMS sends a service request to the addressed field controller, which processes the request and returns a response.</li>
-<li><strong>Command and Feedback:</strong> Write operations are used for control, while read operations provide feedback on the actual field condition.</li>
-<li><strong>Communication Addressing:</strong> BACnet object identifiers and property identifiers identify the requested information within the addressed device.</li>
+<li><strong>ReadProperty:</strong> Retrieves a specific BACnet object property.</li>
+<li><strong>WriteProperty:</strong> Modifies a writable property subject to device configuration and permissions.</li>
+<li><strong>Present_Value:</strong> Current value of an object, such as temperature or equipment status.</li>
+<li><strong>Request and Response:</strong> The BMS sends requests and controllers return responses.</li>
+<li><strong>Command and Feedback:</strong> Write operations provide control; read operations provide feedback.</li>
+<li><strong>Communication Addressing:</strong> Object and property identifiers identify the requested information.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>16 | Polling and Data Acquisition</h2>
 <ul>
-<li><strong>Polling:</strong> The BMS periodically requests point information from field controllers to maintain updated values.</li>
-<li><strong>ReadProperty Requests:</strong> Used by the BMS to retrieve specific object properties from connected devices.</li>
-<li><strong>Polling Interval:</strong> Determines how frequently the BMS requests point values from field controllers.</li>
-<li><strong>Data Acquisition:</strong> Retrieved values are updated in the BMS database and displayed on the relevant graphics.</li>
-<li><strong>Communication Monitoring:</strong> Device response status and communication failures help identify connectivity or field-device issues.</li>
-<li><strong>Network Performance:</strong> Polling frequency and the number of monitored points should be considered when planning communication loads across the BMS network.</li>
+<li><strong>Polling:</strong> Periodic requests for field-controller point information.</li>
+<li><strong>ReadProperty Requests:</strong> Retrieve specific object properties.</li>
+<li><strong>Polling Interval:</strong> Determines how frequently values are requested.</li>
+<li><strong>Data Acquisition:</strong> Retrieved values update BMS data and graphics.</li>
+<li><strong>Communication Monitoring:</strong> Device response and communication failures indicate connectivity issues.</li>
+<li><strong>Network Performance:</strong> Polling frequency and point count affect communication load.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>17 | Change of Value (COV)</h2>
 <ul>
-<li><strong>COV:</strong> BACnet service used to notify subscribed devices when an object's value changes according to configured conditions.</li>
-<li><strong>COV Subscription:</strong> The BMS subscribes to a field controller's object to receive value-change notifications.</li>
-<li><strong>Event Notification:</strong> The field controller sends a notification to the BMS when the subscribed value changes.</li>
-<li><strong>Polling vs COV:</strong> Polling retrieves values at configured intervals, whereas COV provides updates based on value changes.</li>
-<li><strong>Communication Efficiency:</strong> COV can reduce unnecessary repetitive polling for supported objects and properly configured devices.</li>
-<li><strong>Device Support:</strong> COV availability and behaviour depend on the BACnet device, object capabilities and subscription configuration.</li>
+<li><strong>COV:</strong> BACnet service notifying subscribed devices when values change according to configured conditions.</li>
+<li><strong>COV Subscription:</strong> The BMS subscribes to field-controller objects.</li>
+<li><strong>Event Notification:</strong> The controller sends notifications when subscribed values change.</li>
+<li><strong>Polling vs COV:</strong> Polling requests values at intervals; COV reports qualifying changes.</li>
+<li><strong>Communication Efficiency:</strong> COV can reduce repetitive polling.</li>
+<li><strong>Device Support:</strong> Availability depends on device, object and subscription capabilities.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>18 | BBMD – BACnet Broadcast Management Device</h2>
 <ul>
-<li><strong>BBMD:</strong> A BACnet/IP function used to distribute BACnet broadcast messages across different IP subnets.</li>
-<li><strong>Broadcast Limitation:</strong> A normal router or Layer 3 switch does not automatically forward standard Layer 2 broadcasts between VLANs or IP subnets.</li>
-<li><strong>BMS Discovery Example:</strong> If a BMS sends a WHO-IS broadcast in its own VLAN, BACnet controllers in other VLANs will not automatically receive that local broadcast.</li>
-<li><strong>BBMD Function:</strong> A BBMD receives a local BACnet broadcast and distributes the BACnet message to configured peer BBMDs using IP unicast communication.</li>
-<li><strong>Remote Distribution:</strong> The Layer 3 network routes the IP packets to the remote BBMD, which then distributes the BACnet broadcast within its local network.</li>
-<li><strong>BBMD Requirement:</strong> BBMD is not required simply because multiple VLANs exist. It is required when BACnet broadcast distribution across IP subnets is needed.</li>
-<li><strong>BACnet Communication:</strong> BBMD supports broadcast distribution for services such as device discovery across routed BACnet/IP networks.</li>
+<li><strong>BBMD:</strong> Distributes BACnet broadcast messages across IP subnets.</li>
+<li><strong>Broadcast Limitation:</strong> Routers and Layer 3 switches do not automatically forward local broadcasts.</li>
+<li><strong>BMS Discovery Example:</strong> WHO-IS broadcasts in one VLAN do not automatically reach controllers in other VLANs.</li>
+<li><strong>BBMD Function:</strong> Forwards BACnet broadcasts to configured peer BBMDs using IP unicast.</li>
+<li><strong>Remote Distribution:</strong> Remote BBMD distributes the received BACnet broadcast locally.</li>
+<li><strong>BBMD Requirement:</strong> Needed when cross-subnet BACnet broadcast distribution is required, not merely because multiple VLANs exist.</li>
+<li><strong>BACnet Communication:</strong> Supports broadcast-based discovery across routed networks.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>19 | BBMD Placement, BDT and FDT</h2>
 <ul>
-<li><strong>BBMD Placement:</strong> BBMD is a software function and does not necessarily require a separate physical device.</li>
-<li><strong>BMS Server:</strong> BBMD functionality can run on a BMS server if the platform supports it.</li>
-<li><strong>BACnet Router:</strong> Some BACnet routers support BBMD functionality.</li>
-<li><strong>Dedicated BBMD:</strong> A dedicated device can provide BBMD services where required by the network design.</li>
-<li><strong>Layer 3 Switch:</strong> A normal Layer 3 switch performs IP routing but does not normally provide BACnet BBMD functionality.</li>
-<li><strong>BDT (Broadcast Distribution Table):</strong> Maintains information about peer BBMDs participating in BACnet broadcast distribution.</li>
-<li><strong>BDT Understanding:</strong> The BDT is a list of BBMD peers, not a list of AHU, CRAH or other field controllers.</li>
-<li><strong>FDT (Foreign Device Table):</strong> Maintains information about foreign BACnet devices registered with a BBMD so they can participate in BACnet broadcast distribution.</li>
-<li><strong>Foreign Device Registration:</strong> A BACnet device located on another subnet can register with a BBMD as a foreign device when the network design uses this approach.</li>
+<li><strong>BBMD Placement:</strong> Software function that does not necessarily require dedicated hardware.</li>
+<li><strong>BMS Server:</strong> Can host BBMD functionality if supported.</li>
+<li><strong>BACnet Router:</strong> Some routers support BBMD functionality.</li>
+<li><strong>Dedicated BBMD:</strong> Dedicated devices can provide BBMD services.</li>
+<li><strong>Layer 3 Switch:</strong> Normally provides IP routing, not BBMD functionality.</li>
+<li><strong>BDT:</strong> Broadcast Distribution Table containing peer BBMD information.</li>
+<li><strong>BDT Understanding:</strong> Lists BBMD peers, not individual AHU or CRAH controllers.</li>
+<li><strong>FDT:</strong> Foreign Device Table containing registered foreign BACnet devices.</li>
+<li><strong>Foreign Device Registration:</strong> Allows supported devices on another subnet to register with a BBMD.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>20 | BBMD and Layer 3 Switch – How They Work Together</h2>
 <ul>
-<li><strong>BBMD Responsibility:</strong> Determines which peer BBMDs should receive forwarded BACnet broadcasts using the configured BDT.</li>
-<li><strong>Layer 3 Switch Responsibility:</strong> Routes IP packets between different VLANs and IP subnets using its routing table.</li>
+<li><strong>BBMD Responsibility:</strong> Selects peer BBMD destinations using the BDT.</li>
+<li><strong>Layer 3 Switch Responsibility:</strong> Routes IP packets between VLANs and subnets.</li>
 <li><strong>Communication Example:</strong>
 <ul>
 <li>VLAN 10 – BMS server with BBMD 1: 192.168.10.100</li>
 <li>VLAN 20 – BACnet router with BBMD 2: 192.168.20.100</li>
-<li>The Layer 3 switch provides routing between the two subnets.</li>
+<li>Layer 3 switch routes traffic between the subnets.</li>
 </ul>
 </li>
-<li><strong>Broadcast Distribution:</strong> BBMD 1 forwards the relevant BACnet broadcast message to BBMD 2 using IP unicast communication.</li>
-<li><strong>IP Routing:</strong> The Layer 3 switch routes that unicast IP traffic towards the remote BBMD.</li>
-<li><strong>Remote Broadcast:</strong> BBMD 2 distributes the received BACnet broadcast message within its local network.</li>
-<li><strong>Important Distinction:</strong> BBMD decides which peer BBMDs receive the BACnet broadcast, while the Layer 3 switch determines how the IP packets reach those destinations.</li>
-<li><strong>No Direct Control Relationship:</strong> BBMD does not configure or instruct the Layer 3 switch. Both perform separate functions as part of the communication process.</li>
+<li><strong>Broadcast Distribution:</strong> BBMD 1 forwards relevant broadcasts to BBMD 2 using unicast.</li>
+<li><strong>IP Routing:</strong> Layer 3 switch routes the unicast traffic.</li>
+<li><strong>Remote Broadcast:</strong> BBMD 2 distributes the message locally.</li>
+<li><strong>Important Distinction:</strong> BBMD determines broadcast destinations; Layer 3 switching determines IP routing.</li>
+<li><strong>No Direct Control Relationship:</strong> BBMD does not configure or instruct the Layer 3 switch.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>21 | BACnet Communication Workflow</h2>
 <ul>
-<li><strong>Network Configuration:</strong> IP addresses, subnet masks, gateways, VLANs, routing and BACnet communication settings are established for the BMS and field controllers.</li>
-<li><strong>Network Connectivity:</strong> Local switching and inter-subnet routing provide the required network path between the BMS and field devices.</li>
-<li><strong>BACnet Broadcast Distribution:</strong> BBMD or foreign-device registration is configured where BACnet broadcasts must be distributed across IP subnets.</li>
-<li><strong>Device Discovery:</strong> The BMS identifies available BACnet devices using WHO-IS and I-AM services.</li>
-<li><strong>Device Registration:</strong> Discovered device details and network addresses are maintained in the BMS configuration.</li>
-<li><strong>Object Discovery:</strong> Available BACnet objects and their properties are retrieved from the field controllers.</li>
-<li><strong>Database Configuration:</strong> Required device and object references are configured in the BMS database.</li>
-<li><strong>Point Mapping:</strong> BACnet objects are associated with the corresponding equipment points and graphical displays.</li>
-<li><strong>Data Acquisition:</strong> The BMS retrieves field values through periodic polling or receives updates through COV notifications.</li>
-<li><strong>Monitoring and Control:</strong> Operators monitor equipment conditions, review alarms and perform permitted control operations through the BMS.</li>
+<li><strong>Network Configuration:</strong> Configure IP addresses, subnet masks, gateways, VLANs, routing and BACnet settings.</li>
+<li><strong>Network Connectivity:</strong> Switching and routing provide the network path.</li>
+<li><strong>BACnet Broadcast Distribution:</strong> Configure BBMD or foreign-device registration where required.</li>
+<li><strong>Device Discovery:</strong> Identify devices using WHO-IS and I-AM.</li>
+<li><strong>Device Registration:</strong> Maintain discovered device information.</li>
+<li><strong>Object Discovery:</strong> Retrieve available BACnet objects and properties.</li>
+<li><strong>Database Configuration:</strong> Configure required device and object references.</li>
+<li><strong>Point Mapping:</strong> Associate objects with BMS equipment points and graphics.</li>
+<li><strong>Data Acquisition:</strong> Retrieve values through polling or COV.</li>
+<li><strong>Monitoring and Control:</strong> Monitor conditions, review alarms and perform permitted control operations.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>22 | BMS Integration and Troubleshooting Considerations</h2>
 <ul>
-<li><strong>IP Connectivity:</strong> Verify IP addressing, subnet configuration, gateway settings and network reachability when field controllers are not communicating with the BMS.</li>
-<li><strong>VLAN Configuration:</strong> Check VLAN membership and the required routing between BMS servers and field-controller networks.</li>
-<li><strong>MAC and ARP Resolution:</strong> Check local address resolution and switching connectivity when IP communication is unsuccessful.</li>
-<li><strong>BACnet Port Configuration:</strong> Check UDP port 47808 and any configured alternative port on the BMS and field devices.</li>
-<li><strong>Device Discovery Issues:</strong> Check network configuration, BACnet device availability and broadcast handling when devices do not respond to discovery requests.</li>
-<li><strong>BBMD Configuration:</strong> Check BBMD availability, BDT entries and foreign-device registration where cross-subnet BACnet broadcast distribution is required.</li>
-<li><strong>Duplicate Device Instances:</strong> Ensure each BACnet device has a unique Device Instance within the BACnet internetwork.</li>
-<li><strong>Object Availability:</strong> Verify Object_List and required object properties when expected points are not available during integration.</li>
-<li><strong>Point Value Verification:</strong> Compare BMS-displayed values with field-controller values to identify mapping or communication-related discrepancies.</li>
-<li><strong>Polling and COV:</strong> Review polling intervals and COV configuration when point updates are delayed or communication traffic is excessive.</li>
-<li><strong>Communication Failures:</strong> Investigate physical connectivity, network routing, device status, BACnet configuration and communication responses when points become unreliable or go offline.</li>
+<li><strong>IP Connectivity:</strong> Verify addressing, subnet configuration, gateways and reachability.</li>
+<li><strong>VLAN Configuration:</strong> Check VLAN membership and routing.</li>
+<li><strong>MAC and ARP Resolution:</strong> Verify local address resolution and switching.</li>
+<li><strong>BACnet Port Configuration:</strong> Check UDP port 47808 or configured alternatives.</li>
+<li><strong>Device Discovery Issues:</strong> Check network configuration, device availability and broadcast handling.</li>
+<li><strong>BBMD Configuration:</strong> Check BBMD availability, BDT entries and foreign-device registration.</li>
+<li><strong>Duplicate Device Instances:</strong> Ensure unique Device Instances.</li>
+<li><strong>Object Availability:</strong> Verify Object_List and required properties.</li>
+<li><strong>Point Value Verification:</strong> Compare BMS values with field-controller values.</li>
+<li><strong>Polling and COV:</strong> Review polling intervals and COV settings.</li>
+<li><strong>Communication Failures:</strong> Investigate physical connectivity, routing, device status and BACnet configuration.</li>
 </ul>
 </section>
 
-<h3>BMS & BACnet MS/TP Communication</h3>
+<h2 class="part-heading">BMS & BACnet MS/TP Communication</h2>
 
 <section class="topic">
 <h2>23 | BACnet MS/TP Communication Fundamentals</h2>
 <ul>
-<li>BACnet MS/TP uses the RS-485 serial communication standard to exchange BACnet data between field controllers and other devices.</li>
+<li>BACnet MS/TP uses RS-485 serial communication to exchange BACnet data between field controllers and other devices.</li>
 <li>Unlike BACnet/IP, MS/TP does not use Ethernet, IP addresses or UDP ports for field-bus communication.</li>
-<li>MS/TP communication takes place over a shared serial network connecting multiple controllers.</li>
+<li>Communication takes place over a shared serial network connecting multiple controllers.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>24 | RS-485 Physical Network and Wiring</h2>
 <ul>
-<li>RS-485 supports communication between multiple devices over a common communication bus.</li>
-<li>Twisted-pair cabling is commonly used for MS/TP communication.</li>
-<li>Daisy-chain wiring is generally preferred to maintain reliable communication.</li>
-<li>Correct cable polarity and proper wiring practices are important for stable network operation.</li>
+<li>RS-485 supports communication between multiple devices over a common bus.</li>
+<li>Twisted-pair cabling is commonly used.</li>
+<li>Daisy-chain wiring is generally preferred.</li>
+<li>Correct polarity and wiring practices are important for reliable operation.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>25 | MS/TP MAC Addressing and Device Identification</h2>
 <ul>
-<li>Each MS/TP device requires a unique MAC address within its MS/TP network segment.</li>
-<li>The MS/TP MAC address identifies the device on the serial communication network.</li>
-<li>The BACnet Device Instance provides a separate logical identity for the BACnet device.</li>
-<li>Both addresses must be configured and documented correctly to avoid communication and identification issues.</li>
+<li>Each MS/TP device requires a unique MAC address within its segment.</li>
+<li>The MS/TP MAC address identifies the device on the serial network.</li>
+<li>The BACnet Device Instance provides a separate logical identity.</li>
+<li>Both addresses must be configured and documented correctly.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>26 | MS/TP Baud Rate and Communication Settings</h2>
 <ul>
-<li>Baud rate defines the speed at which data is transmitted over the RS-485 network.</li>
-<li>Common MS/TP baud rates include 9,600, 19,200, 38,400 and 76,800 bps, depending on device support.</li>
-<li>All devices on the same MS/TP segment must use compatible communication settings.</li>
-<li>Incorrect baud-rate configuration can prevent controllers from communicating.</li>
+<li>Baud rate defines serial data transmission speed.</li>
+<li>Common rates include 9,600, 19,200, 38,400 and 76,800 bps, depending on device support.</li>
+<li>Devices on the same segment must use compatible communication settings.</li>
+<li>Incorrect baud rates can prevent communication.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>27 | MS/TP Master and Slave Device Architecture</h2>
 <ul>
-<li>MS/TP master devices participate in token passing and can initiate communication when they hold the token.</li>
+<li>Master devices participate in token passing and can initiate communication when holding the token.</li>
 <li>Slave devices respond when addressed but do not participate in token passing.</li>
-<li>Master/slave roles relate to MS/TP network communication and are different from BACnet client/server roles.</li>
-<li>Device capabilities and configuration determine how each controller operates on the MS/TP network.</li>
+<li>MS/TP master/slave roles differ from BACnet client/server roles.</li>
+<li>Device capabilities and configuration determine communication behaviour.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>28 | Token Passing and Communication Process</h2>
 <ul>
-<li>MS/TP uses a token-passing mechanism to control communication between master devices.</li>
-<li>A master device transmits data when it receives the token.</li>
-<li>After completing its permitted transmissions, it passes the token to the next master device.</li>
-<li>Token passing helps coordinate communication and reduces the possibility of multiple master devices transmitting simultaneously.</li>
+<li>MS/TP uses token passing to coordinate communication between master devices.</li>
+<li>A master transmits when it holds the token.</li>
+<li>After permitted transmissions, the token passes to the next master.</li>
+<li>Token passing helps prevent simultaneous master transmissions.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>29 | MS/TP Frame Structure and Data Transmission</h2>
 <ul>
-<li>MS/TP uses a serial frame format to carry BACnet messages across the RS-485 network.</li>
-<li>The frame contains information such as frame type, source address, destination address, length and data.</li>
-<li>The BACnet message is carried within the MS/TP frame for delivery to the intended device.</li>
-<li>This serial frame structure is different from the Ethernet, IP and UDP encapsulation used by BACnet/IP.</li>
+<li>MS/TP uses serial frames to carry BACnet messages over RS-485.</li>
+<li>Frames include type, source address, destination address, length and data.</li>
+<li>The BACnet message is carried inside the MS/TP frame.</li>
+<li>This differs from Ethernet/IP/UDP encapsulation.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>30 | MS/TP Network Configuration – Max Master and Max Info Frames</h2>
 <ul>
-<li>Max Master defines the highest master MAC address considered during token-passing network operation.</li>
-<li>Correct Max Master configuration helps avoid unnecessary token-management activity.</li>
-<li>Max Info Frames controls the number of information frames a master device can transmit while holding the token.</li>
-<li>These settings should be configured according to the network design and device requirements.</li>
+<li>Max Master defines the highest master MAC address considered during token passing.</li>
+<li>Correct configuration helps reduce unnecessary token-management activity.</li>
+<li>Max Info Frames controls how many information frames a master can transmit while holding the token.</li>
+<li>Settings should follow network design and device requirements.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>31 | RS-485 Termination, Biasing and Polarity</h2>
 <ul>
-<li>Termination resistors help reduce signal reflections at the physical ends of the RS-485 bus.</li>
-<li>Biasing helps maintain a defined communication state when devices are not transmitting.</li>
-<li>Correct polarity is essential for reliable data transmission.</li>
-<li>Termination and biasing arrangements should follow the equipment manufacturer's instructions and network design.</li>
+<li>Termination resistors reduce signal reflections at the bus ends.</li>
+<li>Biasing maintains a defined state when devices are not transmitting.</li>
+<li>Correct polarity is essential.</li>
+<li>Follow manufacturer instructions for termination and biasing.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>32 | BACnet MS/TP Router and BACnet/IP Integration</h2>
 <ul>
-<li>A BACnet router connects an MS/TP network to a BACnet/IP network.</li>
-<li>The router allows the BMS server on the IP network to communicate with field controllers connected through the MS/TP segment.</li>
-<li>BACnet network numbers identify the different BACnet networks connected through the router.</li>
-<li>BBMD functionality, when required, applies to BACnet/IP broadcast communication on the IP side, not directly to the MS/TP serial bus.</li>
+<li>A BACnet router connects MS/TP and BACnet/IP networks.</li>
+<li>The router allows IP-based BMS servers to communicate with MS/TP controllers.</li>
+<li>BACnet network numbers identify connected BACnet networks.</li>
+<li>BBMD applies to BACnet/IP broadcast distribution, not directly to the MS/TP serial bus.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>33 | MS/TP Network Performance and Reliability</h2>
 <ul>
-<li>Communication performance depends on baud rate, device count, token-passing activity and the volume of BACnet messages.</li>
-<li>Excessive polling and frequent data requests can increase bus traffic and response times.</li>
-<li>Appropriate polling intervals and communication settings help maintain network performance.</li>
-<li>Network capacity should be planned according to device specifications and project requirements.</li>
+<li>Performance depends on baud rate, device count, token passing and message volume.</li>
+<li>Excessive polling increases bus traffic and response times.</li>
+<li>Appropriate polling intervals and communication settings support performance.</li>
+<li>Network capacity should follow device specifications and project requirements.</li>
 </ul>
 </section>
 
 <section class="topic">
 <h2>34 | BACnet MS/TP Integration and Troubleshooting Considerations</h2>
 <ul>
-<li>Verify RS-485 wiring, polarity, termination and biasing when communication issues occur.</li>
-<li>Check baud-rate settings and confirm that MS/TP MAC addresses are unique within the segment.</li>
+<li>Verify RS-485 wiring, polarity, termination and biasing.</li>
+<li>Check baud rates and unique MS/TP MAC addresses.</li>
 <li>Verify Max Master settings and token-passing operation.</li>
-<li>Check BACnet Device Instances and network-number configuration for correct device identification and routing.</li>
+<li>Check BACnet Device Instances and network numbers.</li>
 <li>Review polling frequency and network traffic when controllers respond slowly or intermittently.</li>
 </ul>
 </section>
